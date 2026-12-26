@@ -14,10 +14,12 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db = SQLAlchemy(app)
 
 class Admin(db.Model):
+    __tablename__ = "sk_app_admin"
     id = db.Column(db.Integer, primary_key=True)
     password_hash = db.Column(db.String(255), nullable=False)
 
 class Game(db.Model):
+    __tablename__ = "sk_app_game"
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(90), nullable=False)
     market_time = db.Column(db.String(50), default="Daily")
@@ -25,8 +27,9 @@ class Game(db.Model):
     active = db.Column(db.Boolean, default=True)
 
 class Result(db.Model):
+    __tablename__ = "sk_app_result"
     id = db.Column(db.Integer, primary_key=True)
-    game_id = db.Column(db.Integer, db.ForeignKey("game.id"), nullable=False)
+    game_id = db.Column(db.Integer, db.ForeignKey("sk_app_game.id"), nullable=False)
     number = db.Column(db.String(10), nullable=False)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     game = db.relationship("Game")
