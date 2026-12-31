@@ -126,7 +126,7 @@ public class MainActivity extends Activity {
         list.removeAllViews(); double total=0;
         for(int i=0;i<entries.length();i++) {
             try { JSONObject x=entries.getJSONObject(i); double a=x.optDouble("amount");
-                total += a;
+                total += (x.optInt("type")==0 ? a : -a);
                 LinearLayout card=column(); pad(card,14); card.setBackground(bg(Color.WHITE,16));
                 LinearLayout row=new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL);
                 LinearLayout info=column(); info.addView(text(x.optString("title"),16,navy,true));
